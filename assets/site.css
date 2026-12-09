@@ -843,24 +843,6 @@ h2 {
   font-weight: 700;
 }
 
-/* ponytail: 4:3 fits the Librarian diagram whole; RAGNO's wide screenshot is centre-cropped */
-.project-img {
-  display: block;
-  width: 100%;
-  aspect-ratio: 4 / 3;
-  object-fit: cover;
-  margin-bottom: 0.9rem;
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  background: #fff;
-}
-
-/* Wide figures: show the whole image instead of cropping it */
-.project-img-contain {
-  object-fit: contain;
-  padding: 0.4rem;
-}
-
 .older summary {
   display: inline-block;
   margin-top: 0.5rem;
@@ -885,4 +867,55 @@ h2 {
 
 .older[open] summary {
   margin-bottom: 0.5rem;
+}
+
+/* ponytail: native <details> dropdown, no JS; it stays open until clicked again */
+.nav-menu {
+  position: relative;
+}
+
+.nav-menu summary {
+  cursor: pointer;
+  list-style: none;
+}
+
+.nav-menu summary::-webkit-details-marker {
+  display: none;
+}
+
+.nav-menu summary::after {
+  content: " ▾";
+  font-size: 0.8em;
+}
+
+.nav-menu summary:hover,
+.nav-menu[open] summary {
+  color: var(--ink);
+}
+
+.nav-menu-list {
+  position: absolute;
+  top: calc(100% + 0.5rem);
+  left: 0;
+  z-index: 20;
+  display: grid;
+  gap: 0.55rem;
+  min-width: 12rem;
+  padding: 0.8rem 0.95rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 0.6rem;
+  white-space: nowrap;
+}
+
+.nav-menu-soon {
+  color: var(--muted);
+  opacity: 0.7;
+  cursor: default;
+}
+
+.nav-menu-soon small {
+  font-size: 0.75em;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
 }

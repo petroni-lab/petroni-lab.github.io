@@ -14,9 +14,9 @@
     href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,600;6..96,700&amp;family=Public+Sans:wght@400;500;600;700&amp;display=swap"
     rel="stylesheet"
   >
-  <script src="assets/site.js?v=3"></script>
-  <link rel="stylesheet" href="assets/site.css?v=3">
-  <script src="assets/publications.js?v=3" defer></script>
+  <script src="assets/site.js?v=4"></script>
+  <link rel="stylesheet" href="assets/site.css?v=4">
+  <script src="assets/publications.js?v=4" defer></script>
 </head>
 <body>
   <header class="site-header">
@@ -28,7 +28,14 @@
       <div class="site-header-controls">
         <nav class="nav" aria-label="Primary">
           <a href="#news">News</a>
-          <a href="#projects">Projects</a>
+          <details class="nav-menu">
+            <summary>Projects</summary>
+            <div class="nav-menu-list">
+              <a href="librarian/">EMBL AI Librarian</a>
+              <!-- RAGNO: page lives in ragno/; swap this span for <a href="ragno/">RAGNO</a> when the preprint is out -->
+              <span class="nav-menu-soon" aria-disabled="true">RAGNO <small>coming soon</small></span>
+            </div>
+          </details>
           <a href="#team">Team</a>
           <a href="#publications">Publications</a>
           <a href="#partners">Partners</a>
@@ -173,36 +180,6 @@
             </a>
           </li>
         </ul>
-      </div>
-    </section>
-
-    <section id="projects">
-      <div class="wrap">
-        <div class="section-head">
-          <h2>Projects</h2>
-        </div>
-
-        <div class="team-grid">
-          <article class="pub-item">
-            <a href="librarian/"><img class="project-img" src="posts/sigillo2026emblailibrarianlifesciences/architecture.png" alt="EMBL AI Librarian architecture: agents send natural-language queries, Librarian returns evidence from Europe PMC" loading="lazy"></a>
-            <span class="media-source">Preprint, July 2026</span>
-            <a class="pub-title" href="librarian/">EMBL AI Librarian</a>
-            <p class="pub-authors">A knowledge layer that lets AI agents ask Europe PMC questions in natural language and get back the evidence that answers them.</p>
-            <div class="pub-links">
-              <a href="librarian/">Paper</a>
-              <a href="https://github.com/petroni-lab/librarian" target="_blank" rel="noreferrer">Code</a>
-            </div>
-          </article>
-          <article class="pub-item">
-            <a href="ragno/"><img class="project-img project-img-contain" src="assets/projects/ragno.jpg" alt="RAGNO overview: from a scientist's instruction, a swarm of RAGNO agents searches the literature and extracts a signaling network" loading="lazy"></a>
-            <span class="media-source">In development</span>
-            <a class="pub-title" href="ragno/">RAGNO</a>
-            <p class="pub-authors">Retrieval Augmented Generation of Networks On-demand: a long-horizon AI agent that builds bespoke networks from literature.</p>
-            <div class="pub-links">
-              <a href="ragno/">Project page</a>
-            </div>
-          </article>
-        </div>
       </div>
     </section>
 
