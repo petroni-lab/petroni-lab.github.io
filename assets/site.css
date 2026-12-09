@@ -855,6 +855,12 @@ h2 {
   background: #fff;
 }
 
+/* Wide figures: show the whole image instead of cropping it */
+.project-img-contain {
+  object-fit: contain;
+  padding: 0.4rem;
+}
+
 .older summary {
   display: inline-block;
   margin-top: 0.5rem;
