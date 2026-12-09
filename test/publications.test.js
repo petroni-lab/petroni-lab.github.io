@@ -1,6 +1,6 @@
 // Run: node test/publications.test.js
 const assert = require("assert");
-const { authorsHtml, parseBib, cleanTex, formatAuthors, toBibtex, linksOf } = require("../assets/publications.js");
+const { newestFirst, authorsHtml, parseBib, cleanTex, formatAuthors, toBibtex, linksOf } = require("../assets/publications.js");
 
 const bib = `
 @comment{ ignored @article{nope, title={x}} }
@@ -28,6 +28,13 @@ assert.ok(!toBibtex(a).includes("github"));
 assert.ok(toBibtex(a).startsWith("@inproceedings{sigillo2026demo,"));
 
 assert.strictEqual(authorsHtml("Sigillo, Luigi and Rajat B"), "<strong>Luigi Sigillo</strong>, Rajat B");
+
+// Newest first by year then month, whatever the order in the .bib file or the month format.
+const e = (year, month) => ({ fields: { year, month } });
+assert.deepStrictEqual(
+  [e("2026", "July"), e("2025", "dec"), e("2026", "10"), e("2026", "September")].sort(newestFirst).map((x) => x.fields.month),
+  ["10", "September", "July", "dec"]
+);
 
 const fs = require("fs");
 parseBib(fs.readFileSync(__dirname + "/../publications.bib", "utf8")); // the real file must parse

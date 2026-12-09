@@ -136,9 +136,17 @@ function linksHtml(f) {
 async function loadPublications() {
   const res = await fetch("publications.bib", { cache: "no-cache" });
   const entries = parseBib(await res.text());
-  // Newest first; entries from the same year keep their order in the .bib file.
-  return entries.sort((a, b) => (parseInt(b.fields.year, 10) || 0) - (parseInt(a.fields.year, 10) || 0));
+  return entries.sort(newestFirst);
 }
+
+// Newest first by year, then month ("October", "oct" or "10"); ties keep their order in the .bib file.
+const MONTHS = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"];
+function dateKey({ fields: f }) {
+  const m = (f.month || "").trim().toLowerCase();
+  const month = parseInt(m, 10) || MONTHS.indexOf(m.slice(0, 3)) + 1;
+  return (parseInt(f.year, 10) || 0) * 100 + month;
+}
+const newestFirst = (a, b) => dateKey(b) - dateKey(a);
 
 async function renderList(list) {
   const entries = await loadPublications();
@@ -232,4 +240,4 @@ if (typeof document !== "undefined") {
   });
 }
 
-if (typeof module !== "undefined") module.exports = { authorsHtml, parseBib, cleanTex, formatAuthors, toBibtex, linksOf };
+if (typeof module !== "undefined") module.exports = { newestFirst, authorsHtml, parseBib, cleanTex, formatAuthors, toBibtex, linksOf };
