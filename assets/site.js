@@ -63,7 +63,11 @@ function collapseList(list) {
   rest.append(...older);
   const details = document.createElement("details");
   details.className = "older";
-  details.innerHTML = `<summary>Show ${older.length} older</summary>`;
+  const label = `Show ${older.length} older ▾`;
+  details.innerHTML = `<summary>${label}</summary>`;
+  details.addEventListener("toggle", () => {
+    details.firstChild.textContent = details.open ? "Hide older ▴" : label;
+  });
   details.append(rest);
   list.after(details);
 }
