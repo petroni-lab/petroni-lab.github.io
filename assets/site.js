@@ -51,3 +51,23 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 });
+
+// Lists marked data-latest="N" show their first N items; the rest go behind a "Show older" toggle.
+// publications.js calls this again once the list is rendered.
+function collapseList(list) {
+  const older = [...list.children].slice(Number(list.dataset.latest));
+  if (!older.length) return;
+  const rest = list.cloneNode(false);
+  rest.removeAttribute("id");
+  rest.removeAttribute("data-latest");
+  rest.append(...older);
+  const details = document.createElement("details");
+  details.className = "older";
+  details.innerHTML = `<summary>Show ${older.length} older</summary>`;
+  details.append(rest);
+  list.after(details);
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  document.querySelectorAll("[data-latest]").forEach(collapseList);
+});

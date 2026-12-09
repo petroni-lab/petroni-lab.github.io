@@ -155,6 +155,7 @@ async function renderList(list) {
         <div class="pub-links">${linksHtml(f)}</div>
       </li>`)
     .join("");
+  if (typeof collapseList === "function") collapseList(list);
 }
 
 async function renderPage(article) {
