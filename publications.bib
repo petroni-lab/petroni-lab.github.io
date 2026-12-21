@@ -27,16 +27,16 @@
   (brackets stand in for curly braces so this example is not parsed)
 }
 
-@misc{ai2026recursiveknowledgeconstruction,
+@inproceedings{ai2026recursiveknowledgeconstruction,
       title={Does Recursive Knowledge Construction Help Agents Verify Consensus Claims in Science?},
       author={Lun Ai and Yu-Heng Wu and Jonathan Schaul and Leonie Küchenhoff and Denes Turei and Francesco Carli and Fabio Petroni and Aurelien Dugourd and Julio Saez-Rodriguez},
-      year={2026},
+      booktitle={International Conference on Learning Representations (ICLR)},
+      year={2027},
       eprint={2610.40906},
       archivePrefix={arXiv},
       primaryClass={cs.AI},
       url={https://arxiv.org/abs/2610.40906},
       github={https://github.com/saezlab/ProClaim},
-      month={October},
       abstract={Recent scientific agents build knowledge recursively by retrieving evidence, constructing an intermediate state, and judging whether that state contains sufficient information. These agents are evaluated end-to-end, usually without ground truth, so the effect of each design choice is unknown. Here, we examined two design axes: (1) what the recursion builds (the state of evidence) and (2) what controls it (the judge that decides when to stop). To measure them, we defined consensus scientific claim verification and measured these effects on this task, where a system must establish a claim's consensus stance from the open literature. We built a new consensus claim dataset, ProClaim-eval, including 718 claims with SUPPORT and REFUTE gold labels from five expert-curated databases spanning molecular biology, nuclear physics, and astronomy. Our instrument, ProClaim, persists an evidence state outside the model's context, so each axis can be studied with the other held fixed. Against verification systems and general-purpose agent harnesses, ProClaim ranks among the top three, with a significant advantage over the harnesses. We found that the evidence state improves performance over in-context accumulation, and it also matters what is stored in it. In addition, a trained judge that reads the evidence state performs better than fixed-round stopping. A judge trained separately and never exposed to ProClaim-eval achieves the highest agreement with the gold labels on three of five subsets, where it matches the off-the-shelf Claude Sonnet 4.6 judge and outperforms Claude Haiku 4.5. Our results support recursively maintaining a structured evidence state outside the model's context as an effective design for verifying claims in scientific agents.},
 }
 
